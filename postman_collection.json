@@ -1,0 +1,139 @@
+{
+  "info": {
+    "name": "Stats Service API",
+    "description": "Koa microservice for collecting and returning aggregated listing statistics",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "Record Listing View",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"autoId\": \"AUTO-123\",\n  \"userId\": \"USER-456\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/events/listing-view",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["events", "listing-view"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Record Phone View",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"autoId\": \"AUTO-123\",\n  \"userId\": \"USER-456\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/events/phone-view",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["events", "phone-view"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Statistics",
+      "item": [
+        {
+          "name": "Get Total Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/stats/AUTO-123",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["stats", "AUTO-123"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Daily Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/stats/AUTO-123?type=day&date=2025-06-15",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["stats", "AUTO-123"],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "day"
+                },
+                {
+                  "key": "date",
+                  "value": "2025-06-15"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Monthly Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/stats/AUTO-123?type=month&date=2025-06-15",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["stats", "AUTO-123"],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "month"
+                },
+                {
+                  "key": "date",
+                  "value": "2025-06-15"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}
